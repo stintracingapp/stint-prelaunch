@@ -1,0 +1,484 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Stint — Home</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;600;800;900&amp;family=Familjen+Grotesk:wght@400;500;600;700&amp;family=Azeret+Mono:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#E6FF00}
+a{color:#10180D}a:hover{color:#45473F}
+.sh{font-family:'Familjen Grotesk',system-ui,sans-serif;color:#10180D;background:#E6FF00;overflow-x:hidden;position:relative}
+.sh *{box-sizing:border-box}
+.ub{font-family:'Unbounded',sans-serif}
+.mono{font-family:'Azeret Mono',ui-monospace,monospace;font-variant-numeric:tabular-nums}
+.wrap{max-width:1360px;margin:0 auto;padding:0 40px}
+.nav{display:flex;align-items:center;gap:28px;font-weight:700}
+.nav a{text-decoration:none}
+.nav .ul{border-bottom:3px solid #10180D;padding-bottom:2px}
+.mega{font-family:'Unbounded',sans-serif;font-weight:900;font-size:clamp(44px,10.4vw,152px);line-height:.86;letter-spacing:-.05em;text-transform:uppercase;margin:0}
+.line{display:block;overflow:hidden}
+.line>span{display:block;animation:up 1.1s cubic-bezier(.2,.8,.2,1) both}
+@keyframes up{from{transform:translateY(110%) skewY(6deg)}to{transform:none}}
+.badge{width:170px;height:170px;flex:0 0 170px;position:relative;display:flex;align-items:center;justify-content:center;border-radius:50%;background:#10180D;color:#E6FF00;text-decoration:none;transition:transform .4s cubic-bezier(.2,1.4,.4,1)}
+.badge:hover{transform:scale(1.08) rotate(-6deg);color:#E6FF00}
+.ring{position:absolute;inset:0;animation:spin 14s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.circuit{position:relative;width:1100px;height:540px;margin:0 auto}
+.trackdraw{stroke-dasharray:3200;stroke-dashoffset:3200;animation:draw 2.4s .5s cubic-bezier(.6,0,.2,1) forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.car{position:absolute;left:0;top:0;width:24px;height:24px;margin:-12px 0 0 -12px;border-radius:50%;background:#10180D;box-shadow:0 0 0 7px rgba(16,24,13,.18);offset-path:path('M 120 400 C 120 250 200 120 360 120 L 700 120 C 820 120 860 200 800 260 C 740 320 760 380 860 380 L 960 380 C 1040 380 1040 470 960 470 L 220 470 C 150 470 120 440 120 400 Z');offset-rotate:0deg;animation:lap 9s linear infinite}
+.car::after{content:"";position:absolute;inset:7px;border-radius:50%;background:#E6FF00}
+.ghost{background:transparent;box-shadow:0 0 0 2px #10180D;animation-delay:-8.4s}
+.ghost::after{display:none}
+@keyframes lap{from{offset-distance:0%}to{offset-distance:100%}}
+.pcar{position:absolute;left:0;top:0;width:20px;height:20px;margin:-10px 0 0 -10px;border-radius:50%;background:#E6FF00;box-shadow:0 0 0 3px #10180D;offset-path:path('M 900 470 C 870 470 860 505 830 505 L 300 505 C 270 505 260 470 230 470');offset-rotate:0deg;animation:pit 9s linear infinite}
+@keyframes pit{0%{offset-distance:0%;opacity:1}55%{offset-distance:100%;opacity:1}56%,100%{offset-distance:100%;opacity:0}}
+.zone{position:absolute;display:flex;flex-direction:column;gap:4px;padding:14px 16px;border-radius:16px;background:#10180D;color:#F4F4F0;text-decoration:none;transition:transform .3s}
+.zone:hover{transform:translateY(-4px) rotate(-1deg);color:#F4F4F0}
+.timer{position:absolute;right:40px;top:0;text-align:right;z-index:2}
+.apps{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:64px}
+.app{border-radius:36px;padding:40px;display:flex;flex-direction:column;transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+.app:hover{transform:translateY(-8px)}
+.app.bone{background:#F4F4F0;color:#10180D}
+.app.lime{background:#E6FF00;color:#10180D}
+.appname{margin:14px 0 0;font-size:64px;line-height:.86;letter-spacing:-.06em;font-weight:900;text-transform:uppercase}
+.ticks{list-style:none;padding:0;margin:24px 0 0;display:flex;flex-direction:column;gap:10px}
+.ticks li{display:flex;gap:12px;align-items:flex-start;font-size:17px;line-height:1.45}
+.ticks svg{flex:0 0 22px;margin-top:1px}
+.mock{margin-top:28px;border-radius:24px;background:#10180D;color:#F4F4F0;padding:22px}
+.mrow{display:flex;justify-content:space-between;align-items:center;padding:12px 14px;border-radius:12px;font-size:15px;margin-top:6px;background:#1B2417}
+.mrow.hot{background:#E6FF00;color:#10180D;animation:mp 3s ease-in-out infinite}
+@keyframes mp{50%{box-shadow:0 0 0 6px rgba(230,255,0,.18)}}
+.etd{fill:#2A3020;transition:fill .3s}.etd.chg{fill:#E6FF00;stroke:#E6FF00}
+.mapbox{position:relative;height:340px}
+.wb{position:absolute;width:140px;padding:10px 12px;border-radius:14px;background:#1B2417;border:1px solid #2F3B29;font-family:'Azeret Mono',monospace;transition:background .3s,color .3s}
+.wb.chg{background:#E6FF00;color:#10180D;border-color:#E6FF00;animation:wpulse 2.4s ease-in-out infinite}
+@keyframes wpulse{50%{box-shadow:0 0 0 8px rgba(230,255,0,.18)}}
+.hchips{display:flex;flex-wrap:wrap;gap:8px 24px;margin-top:14px;font-size:13px}
+.hchips span{transition:color .3s}
+.hchips span.chg{color:#E6FF00}
+@media (max-width:900px){.mapbox{max-width:360px;width:100%;margin:0 auto}.wb{width:118px}}
+.strip{position:relative;display:flex;gap:4px;height:54px;margin-top:14px}
+.stint{border-radius:10px;background:#2A3524;display:flex;align-items:center;justify-content:center;font:600 13px 'Azeret Mono',monospace;color:#D2CABD}
+.stint.done{background:#3A4533;color:#F4F4F0}
+.stint.now{background:#E6FF00;color:#10180D}
+.head{position:absolute;top:-8px;bottom:-8px;width:3px;margin-left:-1px;background:#F4F4F0;border-radius:2px}
+.hpbtop{display:grid;grid-template-columns:minmax(0,1fr) 210px;gap:16px;align-items:stretch;margin-top:16px}
+.hbig{font:900 84px/.82 'Unbounded',sans-serif;letter-spacing:-.08em;color:#E6FF00;margin-top:14px;white-space:nowrap}
+.hbig.box{animation:hboxp .8s ease-in-out infinite;transform-origin:left center}
+@keyframes hboxp{50%{transform:scale(1.04)}}
+.hside{background:#151E11;border-radius:18px;padding:16px}
+.hfuel{height:10px;border-radius:5px;background:#2A3524;overflow:hidden;margin-top:6px}
+.hfuel>span{display:block;height:100%;background:#E6FF00;transition:width .2s linear}
+.hstep{display:flex;justify-content:space-between;align-items:center;gap:8px;min-height:38px;padding:0 12px;border-radius:10px;background:#1B2417;font:600 14px 'Familjen Grotesk',sans-serif;transition:background .3s,color .3s}
+.hstep.now{box-shadow:inset 0 0 0 2px #E6FF00;color:#E6FF00}
+.hstep.done{background:#E6FF00;color:#10180D}
+@media (max-width:560px){.hpbtop{grid-template-columns:1fr}}
+.cta{display:flex;align-items:center;justify-content:center;gap:10px;min-height:60px;border-radius:999px;margin-top:auto;font:700 17px 'Familjen Grotesk',sans-serif;text-decoration:none;transition:background .2s,transform .2s}
+.cta:hover{transform:translateY(-2px)}
+.cta.ink{background:#10180D;color:#E6FF00}
+.cta.ink:hover{background:#2A3524;color:#E6FF00}
+.tl{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:72px}
+.tlLine{position:absolute;left:0;right:0;top:27px;height:3px;background:#10180D;border-radius:2px}
+.tlDot{position:absolute;top:19px;width:19px;height:19px;margin-left:-9px;border-radius:50%;background:#E6FF00;box-shadow:0 0 0 3px #10180D;animation:tlrun 9s linear infinite}
+@keyframes tlrun{from{left:0}to{left:100%}}
+.step{position:relative;padding-top:72px}
+.pin{position:absolute;top:10px;left:0;width:38px;height:38px;border-radius:50%;background:#10180D;color:#E6FF00;display:flex;align-items:center;justify-content:center;font:700 14px 'Azeret Mono',monospace}
+.tag{display:inline-flex;align-items:center;gap:8px;padding:7px 12px;border-radius:999px;font:600 12px 'Azeret Mono',monospace;letter-spacing:.08em}
+.tag.setup{background:#10180D;color:#E6FF00}
+.tag.pit{background:#E6FF00;color:#10180D;box-shadow:inset 0 0 0 1.5px #10180D}
+.faq{border-top:1px solid #2F3B29}
+.faq:last-child{border-bottom:1px solid #2F3B29}
+.fq{width:100%;display:flex;justify-content:space-between;align-items:center;gap:24px;min-height:76px;padding:0;background:none;border:0;color:#F4F4F0;font:600 21px 'Familjen Grotesk',sans-serif;text-align:left;cursor:pointer}
+.fq:hover{color:#E6FF00}
+.pm{flex:0 0 40px;height:40px;border-radius:50%;border:1.5px solid #3A4533;display:flex;align-items:center;justify-content:center;font:600 20px 'Azeret Mono',monospace;color:#E6FF00}
+.fa{margin:0 0 26px;max-width:620px;color:#B9BDB0;font-size:17px;line-height:1.6;animation:fade .35s ease both}
+@keyframes fade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.lights{display:flex;gap:18px;justify-content:center}
+.lights span{width:64px;height:64px;border-radius:50%;background:#10180D;box-shadow:inset 0 0 0 6px #2A3524;animation:light 6s steps(1) infinite}
+.lights span:nth-child(2){animation-name:light2}.lights span:nth-child(3){animation-name:light3}.lights span:nth-child(4){animation-name:light4}.lights span:nth-child(5){animation-name:light5}
+@keyframes light{0%{background:#10180D}10%,75%{background:#F4F4F0;box-shadow:inset 0 0 0 6px #10180D,0 0 30px rgba(16,24,13,.4)}76%{background:#10180D}}
+@keyframes light2{0%,19%{background:#10180D}20%,75%{background:#F4F4F0;box-shadow:inset 0 0 0 6px #10180D}76%{background:#10180D}}
+@keyframes light3{0%,29%{background:#10180D}30%,75%{background:#F4F4F0;box-shadow:inset 0 0 0 6px #10180D}76%{background:#10180D}}
+@keyframes light4{0%,39%{background:#10180D}40%,75%{background:#F4F4F0;box-shadow:inset 0 0 0 6px #10180D}76%{background:#10180D}}
+@keyframes light5{0%,49%{background:#10180D}50%,75%{background:#F4F4F0;box-shadow:inset 0 0 0 6px #10180D}76%{background:#10180D}}
+.pick{display:grid;grid-template-columns:1fr 1fr;gap:16px;max-width:900px;margin:44px auto 0}
+.pickb{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:96px;padding:0 30px;border-radius:28px;text-decoration:none;font:800 20px 'Unbounded',sans-serif;letter-spacing:-.03em;transition:transform .3s,background .2s}
+.pickb:hover{transform:translateY(-4px)}
+.pickb.ink{background:#10180D;color:#E6FF00}
+.pickb.ink:hover{color:#E6FF00;background:#2A3524}
+.pickb.bone{background:#F4F4F0;color:#10180D;box-shadow:inset 0 0 0 2px #10180D}
+.pickb.bone:hover{color:#10180D;background:#fff}
+@supports (animation-timeline: view()){
+  .reveal{animation:revealUp linear both;animation-timeline:view();animation-range:entry 0% cover 28%}
+}
+@keyframes revealUp{from{opacity:0;transform:translateY(60px)}to{opacity:1;transform:none}}
+.sgrid{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
+.sform{display:flex;gap:8px;background:#10180D;border-radius:999px;padding:8px}
+.sform input{flex:1;min-width:0;height:56px;border:0;background:transparent;color:#F4F4F0;padding:0 20px;font:500 17px 'Familjen Grotesk',sans-serif}
+.sform input::placeholder{color:#8E9886}
+.sform input:focus{outline:none}
+.sform:focus-within{box-shadow:0 0 0 3px #ECECE7,0 0 0 6px #10180D}
+.sgo{min-height:56px;padding:0 28px;border-radius:999px;border:0;background:#E6FF00;color:#10180D;font:700 17px 'Familjen Grotesk',sans-serif;cursor:pointer}
+.sgo:hover{background:#F4F4F0}
+.sapps{display:flex;gap:24px;border:0;margin:12px 0 0 14px;padding:0}
+.scheck{display:flex;align-items:center;gap:10px;min-height:44px;font-size:16px;font-weight:600;cursor:pointer}
+.scheck input{width:22px;height:22px;accent-color:#10180D}
+.sdone{display:flex;flex-direction:column;gap:6px;background:#10180D;color:#E6FF00;border-radius:28px;padding:24px 28px}
+.sdone span:last-child{color:#D2CABD}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media (max-width:900px){.sgrid{grid-template-columns:1fr;gap:24px}}
+.still *{animation:none!important}
+.still .trackdraw{stroke-dashoffset:0}
+@media (prefers-reduced-motion: reduce){.sh *{animation:none!important}.sh .trackdraw{stroke-dashoffset:0}}
+@media (max-width:900px){
+  .wrap{padding:0 18px}
+  .hideM{display:none!important}
+  .circWrap{height:190px!important}
+  .circuit{transform:scale(.3);transform-origin:top left}
+  .zone{display:none}
+  .timer{position:static!important;margin-top:12px;text-align:left!important}
+  .heroFoot{flex-direction:column;align-items:flex-start!important}
+  .apps,.tl,.pick,.faqGrid{grid-template-columns:1fr!important}
+  .app{padding:26px}
+  .appname{font-size:52px}
+  .tlLine,.tlDot{display:none}
+  .h2{font-size:40px!important}
+  .lights span{width:40px;height:40px}
+  
+}
+</style>
+</helmet>
+<div class="sh {{rootClass}}" onMouseMove="{{onMove}}">
+  <header>
+    <div class="wrap" style="display: flex; align-items: center; justify-content: space-between; height: 92px">
+      <a href="StintHome.dc.html" aria-label="Stint home" style="display: flex"><img src="/_blob/20ff09147df7daa0f710d7c99d5db756" alt="Stint" style="height: 30px; width: auto"></a>
+      <nav class="nav" aria-label="Main">
+        <a class="hideM" href="StintSetup.dc.html">Setup</a>
+        <a class="hideM" href="StintPitStrategy.dc.html">Pit Strategy</a>
+        <a class="ul" href="#notify">Get notified</a>
+      </nav>
+    </div>
+  </header>
+
+  <section id="top" style="padding: 48px 0 110px; position: relative">
+    <div class="wrap">
+      <h1 class="mega" style="font-size: clamp(34px, 6.9vw, 100px); line-height: .9">
+        <span class="line"><span>Track your</span></span>
+        <span class="line"><span style="animation-delay: .06s">race car setups</span></span>
+        <span class="line"><span style="animation-delay: .12s">&amp; plan your</span></span>
+        <span class="line"><span style="animation-delay: .18s">pit stops.</span></span>
+      </h1>
+    </div>
+
+    <div class="wrap circWrap" style="position: relative; margin-top: 24px; height: 580px">
+      <div class="timer mono">
+        <div style="font-size: 12px; letter-spacing: .14em; font-weight: 600">LAP {{lap}} · LIVE</div>
+        <div class="ub" style="font-size: 44px; font-weight: 800; letter-spacing: -.04em">{{clock}}</div>
+      </div>
+      <div class="circuit">
+        <svg width="1100" height="540" viewBox="0 0 1100 540" fill="none" aria-label="A race circuit. The paddock in the middle is marked Setup, and the pit lane is marked Pit Strategy." role="img">
+          <path d="M 120 400 C 120 250 200 120 360 120 L 700 120 C 820 120 860 200 800 260 C 740 320 760 380 860 380 L 960 380 C 1040 380 1040 470 960 470 L 220 470 C 150 470 120 440 120 400 Z" stroke="rgba(16,24,13,.12)" stroke-width="34" stroke-linejoin="round"></path>
+          <path class="trackdraw" d="M 120 400 C 120 250 200 120 360 120 L 700 120 C 820 120 860 200 800 260 C 740 320 760 380 860 380 L 960 380 C 1040 380 1040 470 960 470 L 220 470 C 150 470 120 440 120 400 Z" stroke="#10180D" stroke-width="2.5" stroke-dasharray="3200"></path>
+          <path d="M 900 470 C 870 470 860 505 830 505 L 300 505 C 270 505 260 470 230 470" stroke="#10180D" stroke-width="2" stroke-dasharray="8 7"></path>
+          <rect x="520" y="494" width="80" height="22" rx="5" fill="#10180D"></rect>
+          <text x="560" y="509" text-anchor="middle" font-family="Azeret Mono" font-size="11" font-weight="700" fill="#E6FF00" letter-spacing="2">BOX</text>
+          <line x1="660" y1="452" x2="660" y2="488" stroke="#10180D" stroke-width="6"></line>
+          <rect x="250" y="210" width="330" height="150" rx="22" stroke="#10180D" stroke-width="2" stroke-dasharray="6 6"></rect>
+        </svg>
+        <span class="car ghost" aria-hidden="true"></span>
+        <span class="car" aria-hidden="true"></span>
+        <span class="pcar" aria-hidden="true"></span>
+        <a class="zone" href="StintSetup.dc.html" style="left: 272px; top: 232px; width: 286px"><span class="mono" style="font-size: 11px; color: #E6FF00; letter-spacing: .1em">PADDOCK · SETUP</span><span style="font-weight: 700; font-size: 18px">Log every change you make to the car</span><span class="mono" style="font-size: 12px; color: #B9BDB0; margin-top: 4px">Explore Setup →</span></a>
+        <a class="zone" href="StintPitStrategy.dc.html" style="left: 880px; top: 150px; width: 210px"><span class="mono" style="font-size: 11px; color: #E6FF00; letter-spacing: .1em">PIT LANE · PIT STRATEGY</span><span style="font-weight: 700; font-size: 18px">Call the right stop, on the right lap</span><span class="mono" style="font-size: 12px; color: #B9BDB0; margin-top: 4px">Explore Pit Strategy →</span></a>
+      </div>
+    </div>
+
+    <div class="wrap">
+      <div class="heroFoot" style="display: flex; justify-content: space-between; align-items: flex-end; gap: 40px; margin-top: 32px">
+        <p style="margin: 0; max-width: 600px; font-size: 24px; line-height: 1.4; font-weight: 500">Stint builds software for racers. Two apps, one for each side of the race weekend: Setup keeps a clean record of every setup and session, and Pit Strategy plans the race.</p>
+        <a class="badge" href="#apps" aria-label="Meet the apps">
+          <svg class="ring" viewBox="0 0 170 170" aria-hidden="true"><defs><path id="shcircle" d="M85,85 m-64,0 a64,64 0 1,1 128,0 a64,64 0 1,1 -128,0"></path></defs><text font-family="Unbounded" font-size="13" font-weight="600" letter-spacing="3" fill="#E6FF00"><textPath href="#shcircle">MEET THE APPS · TWO APPS · </textPath></text></svg>
+          <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"></path></svg>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section id="notify-top" style="background: #ECECE7; padding: 72px 0">
+    <div class="wrap sgrid">
+      <div>
+        <h2 class="h2 ub" style="margin: 0; font-size: 56px; line-height: .95; letter-spacing: -.055em; font-weight: 900">Get in before launch.</h2>
+        <p style="margin: 14px 0 0; font-size: 19px; line-height: 1.5; color: #2B2F26; max-width: 460px">One email when the apps go live. Nothing else.</p>
+      </div>
+      <sc-if value="{{notSent}}" hint-placeholder-val="{{ true }}">
+        <form onSubmit="{{submit}}">
+          <div class="sform">
+            <label class="sr" for="sh-email">Email</label>
+            <input id="sh-email" type="email" required="" autocomplete="email" placeholder="you@yourteam.com">
+            <button class="sgo" type="submit">Notify me</button>
+          </div>
+          <fieldset class="sapps">
+            <legend class="sr">Which apps?</legend>
+            <label class="scheck" for="sh-setup"><input id="sh-setup" type="checkbox" checked=""> Setup</label>
+            <label class="scheck" for="sh-pit"><input id="sh-pit" type="checkbox" checked=""> Pit Strategy</label>
+          </fieldset>
+        </form>
+      </sc-if>
+      <sc-if value="{{sent}}" hint-placeholder-val="{{ false }}">
+        <div class="sdone" role="status"><span class="ub" style="font-size: 26px; font-weight: 900; letter-spacing: -.03em">You’re in.</span><span style="font-size: 17px">We’ll email you at launch.</span></div>
+      </sc-if>
+    </div>
+  </section>
+
+  <section id="apps" style="background: #10180D; color: #F4F4F0; padding: 140px 0 150px">
+    <div class="wrap">
+      <div class="mono" style="font-size: 13px; letter-spacing: .14em; color: #E6FF00; font-weight: 600">THE APPS</div>
+      <h2 class="h2 ub reveal" style="margin: 16px 0 0; font-size: 72px; line-height: .92; letter-spacing: -.055em; font-weight: 900; max-width: 1000px">One for the garage. One for the pit wall.</h2>
+      <div class="apps">
+        <article class="app bone reveal">
+          <div class="mono" style="font-size: 12px; letter-spacing: .14em; font-weight: 600; color: #45473F">APP 01 · BETWEEN SESSIONS</div>
+          <h3 class="appname ub">Setup</h3>
+          <p style="margin: 20px 0 0; font-size: 21px; line-height: 1.45; max-width: 520px">Track every setup and session in one place. Setup replaces the notebook and the spreadsheet with a record that’s easy to keep and easy to search.</p>
+          <ul class="ticks">
+            <li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#10180D" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>Log a session by copying your last one</li>
+            <li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#10180D" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>Setups, weather and notes saved together</li>
+            <li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#10180D" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>Every car, track and session, searchable</li>
+          </ul>
+          <div class="mock" aria-label="Example: sessions being logged, with the changed tire pressures highlighted on the car" role="img">
+            <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 16px">
+              <div>
+                <div class="ub" style="font-size: 24px; font-weight: 900; letter-spacing: -.04em; line-height: 1">{{hs.title}}</div>
+                <div class="mono" style="font-size: 11px; letter-spacing: .12em; color: #9EA393; margin-top: 8px">{{hs.meta}}</div>
+              </div>
+              <span class="mono" style="font-size: 11px; font-weight: 700; letter-spacing: .1em; background: #E6FF00; color: #10180D; border-radius: 999px; padding: 5px 10px; white-space: nowrap">LOGGED</span>
+            </div>
+            <div class="mapbox" style="margin-top: 14px">
+              <svg width="140" height="300" viewBox="0 0 140 300" fill="none" stroke="#F4F4F0" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" style="position: absolute; left: 50%; top: 20px; transform: translateX(-50%)" aria-hidden="true"><path d="M70 4 L65 12 H75 Z" fill="#F4F4F0" stroke="none"></path><path d="M70 22 V280" stroke-width="2.7"></path><path d="M36 71 H104 M36 235 H104" stroke-width="2.7"></path><rect class="etd {{hs.cFL}}" x="16" y="55" width="20" height="32" rx="7"></rect><rect class="etd {{hs.cFR}}" x="104" y="55" width="20" height="32" rx="7"></rect><rect class="etd {{hs.cRL}}" x="16" y="217" width="20" height="36" rx="7"></rect><rect class="etd {{hs.cRR}}" x="104" y="217" width="20" height="36" rx="7"></rect><circle cx="70" cy="153" r="8" fill="#10180D"></circle><path d="M70 145 A8 8 0 0 1 78 153 L70 153 Z M70 161 A8 8 0 0 1 62 153 L70 153 Z" fill="#F4F4F0" stroke="none"></path><path d="M136 71 V235 M132 71 H140 M132 235 H140" stroke="#4F5745" stroke-width="1.2"></path><path d="M16 288 H124 M16 284 V292 M124 284 V292" stroke="#4F5745" stroke-width="1.2"></path></svg>
+              <div class="wb {{hs.cFL}}" style="left: 0; top: 34px"><div style="font-size: 11px; font-weight: 700">FL · PSI</div><div style="font-size: 24px; font-weight: 700">{{hs.FL}}</div></div>
+              <div class="wb {{hs.cFR}}" style="right: 0; top: 34px"><div style="font-size: 11px; font-weight: 700">FR · PSI</div><div style="font-size: 24px; font-weight: 700">{{hs.FR}}</div></div>
+              <div class="wb {{hs.cRL}}" style="left: 0; top: 214px"><div style="font-size: 11px; font-weight: 700">RL · PSI</div><div style="font-size: 24px; font-weight: 700">{{hs.RL}}</div></div>
+              <div class="wb {{hs.cRR}}" style="right: 0; top: 214px"><div style="font-size: 11px; font-weight: 700">RR · PSI</div><div style="font-size: 24px; font-weight: 700">{{hs.RR}}</div></div>
+            </div>
+            <div class="hchips mono">
+              <span class="{{hs.cCam}}">Camber F {{hs.cam}}</span>
+              <span class="{{hs.cRh}}">Ride ht {{hs.rh}}</span>
+              <span>{{hs.wx}} · auto</span>
+            </div>
+          </div>
+          <a class="cta ink" href="StintSetup.dc.html" style="margin-top: 32px">Explore Setup <span aria-hidden="true">→</span></a>
+        </article>
+
+        <article class="app lime reveal">
+          <div class="mono" style="font-size: 12px; letter-spacing: .14em; font-weight: 600">APP 02 · DURING THE RACE</div>
+          <h3 class="appname ub">Pit Strategy</h3>
+          <p style="margin: 20px 0 0; font-size: 21px; line-height: 1.45; max-width: 520px">Plan fuel, tires and driver stints before the green flag, then re-plan on the spot when the race doesn’t go to plan.</p>
+          <ul class="ticks">
+            <li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#10180D" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>Know how many stops you need, and when</li>
+            <li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#10180D" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>Share seat time fairly across your drivers</li>
+            <li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#10180D" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>Built for the pit wall laptop, signal or not</li>
+          </ul>
+          <div class="mock" aria-label="Example pit wall screen: laps until the next stop, fuel left, and the stop sequence" role="img">
+            <div style="display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap">
+              <span class="mono" style="font-size: 11px; letter-spacing: .12em; color: #9EA393">{{pb.label}}</span>
+              <span class="mono" style="font-size: 11px; font-weight: 700; letter-spacing: .1em; background: #1B2417; border-radius: 999px; padding: 5px 10px">LAP {{pb.lap}} · {{pb.driver}} IN CAR</span>
+            </div>
+            <div class="hpbtop">
+              <div>
+                <div class="hbig {{pb.bigCls}}">{{pb.big}}</div>
+                <div style="font-size: 15px; line-height: 1.4; color: #D2CABD; margin-top: 10px">{{pb.sub}}</div>
+              </div>
+              <div class="hside">
+                <div style="display: flex; justify-content: space-between; align-items: baseline"><span class="mono" style="font-size: 11px; letter-spacing: .14em; color: #9EA393">FUEL</span><span class="ub" style="font-size: 20px; font-weight: 900; letter-spacing: -.03em">{{pb.fuel}}%</span></div>
+                <div class="hfuel"><span style="width: {{pb.fuel}}%"></span></div>
+                <div class="mono" style="display: flex; justify-content: space-between; font-size: 11px; letter-spacing: .12em; color: #9EA393; margin-top: 16px"><span>STOP 2 OF 3</span><span>{{pb.timer}}</span></div>
+                <div style="display: flex; flex-direction: column; gap: 6px; margin-top: 8px">
+                  <sc-for list="{{pb.steps}}" as="s" hint-placeholder-count="4"><div class="hstep {{s.cls}}"><span>{{s.label}}</span><span class="mono" style="font-size: 10px; font-weight: 700">{{s.state}}</span></div></sc-for>
+                </div>
+              </div>
+            </div>
+            <div class="mono" style="display: flex; justify-content: space-between; font-size: 11px; letter-spacing: .12em; color: #9EA393; margin-top: 22px"><span>6-HOUR RACE PLAN</span><span>{{pb.raceClock}}</span></div>
+            <div class="strip">
+              <sc-for list="{{pb.segs}}" as="g" hint-placeholder-count="4"><div class="stint {{g.cls}}" style="flex: 1">{{g.label}}</div></sc-for>
+              <span class="head" style="left: {{pb.ph}}%"></span>
+            </div>
+          </div>
+          <a class="cta ink" href="StintPitStrategy.dc.html" style="margin-top: 32px">Explore Pit Strategy <span aria-hidden="true">→</span></a>
+        </article>
+      </div>
+      <p class="mono" style="margin: 20px 0 0; font-size: 12px; color: #6B7560">Example data for illustration.</p>
+    </div>
+  </section>
+
+  <section style="background: #ECECE7; padding: 150px 0">
+    <div class="wrap">
+      <div class="mono" style="font-size: 13px; letter-spacing: .14em; font-weight: 600; color: #45473F">ONE WEEKEND, BOTH APPS</div>
+      <h2 class="h2 ub reveal" style="margin: 16px 0 0; font-size: 72px; line-height: .92; letter-spacing: -.055em; font-weight: 900; max-width: 1000px">Use one. Or run the whole weekend on both.</h2>
+      <div class="tl">
+        <span class="tlLine" aria-hidden="true"></span>
+        <span class="tlDot" aria-hidden="true"></span>
+        <div class="step reveal">
+          <span class="pin">01</span>
+          <span class="tag setup">SETUP</span>
+          <h3 class="ub" style="margin: 18px 0 0; font-size: 32px; letter-spacing: -.04em; font-weight: 800; line-height: 1">Before the race</h3>
+          <p style="margin: 12px 0 0; font-size: 18px; line-height: 1.55; color: #2B2F26">Pull up exactly what you ran at this track last time, instead of digging through old notebooks.</p>
+        </div>
+        <div class="step reveal">
+          <span class="pin">02</span>
+          <span class="tag pit">PIT STRATEGY</span>
+          <h3 class="ub" style="margin: 18px 0 0; font-size: 32px; letter-spacing: -.04em; font-weight: 800; line-height: 1">During the race</h3>
+          <p style="margin: 12px 0 0; font-size: 18px; line-height: 1.55; color: #2B2F26">Plan every stop and driver change, then re-plan when a caution falls or a stint runs long.</p>
+        </div>
+        <div class="step reveal">
+          <span class="pin">03</span>
+          <span class="tag setup">SETUP</span>
+          <h3 class="ub" style="margin: 18px 0 0; font-size: 32px; letter-spacing: -.04em; font-weight: 800; line-height: 1">After the race</h3>
+          <p style="margin: 12px 0 0; font-size: 18px; line-height: 1.55; color: #2B2F26">Log what changed and how the car felt, so the next weekend starts where this one ended.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section style="background: #10180D; color: #F4F4F0; padding: 150px 0">
+    <div class="wrap faqGrid" style="display: grid; grid-template-columns: .8fr 1.2fr; gap: 72px; align-items: start">
+      <div>
+        <div class="mono" style="font-size: 13px; letter-spacing: .14em; font-weight: 600; color: #E6FF00">PADDOCK QUESTIONS</div>
+        <h2 class="h2 ub" style="margin: 16px 0 0; font-size: 60px; line-height: .95; letter-spacing: -.055em; font-weight: 900">Asked at every track.</h2>
+      </div>
+      <div>
+        <sc-for list="{{faqs}}" as="f" hint-placeholder-count="4">
+          <div class="faq">
+            <button class="fq" type="button" onClick="{{f.toggle}}" aria-expanded="{{f.open}}"><span>{{f.q}}</span><span class="pm">{{f.sign}}</span></button>
+            <sc-if value="{{f.open}}" hint-placeholder-val="{{ false }}"><p class="fa">{{f.a}}</p></sc-if>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+  </section>
+
+  <section id="notify" style="padding: 150px 0 0; text-align: center">
+    <div class="wrap">
+      <div class="lights" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
+      <h2 class="h2 ub" style="margin: 56px auto 0; font-size: 100px; line-height: .9; letter-spacing: -.06em; font-weight: 900; max-width: 1100px">Be on the grid when the lights go out.</h2>
+      <p style="margin: 28px auto 0; font-size: 22px; line-height: 1.45; max-width: 600px; font-weight: 500">Pick an app and we’ll email you the day it launches.</p>
+      <div class="pick">
+        <a class="pickb ink" href="StintSetup.dc.html"><span>Notify me: Setup</span><span aria-hidden="true">→</span></a>
+        <a class="pickb bone" href="StintPitStrategy.dc.html"><span>Notify me: Pit Strategy</span><span aria-hidden="true">→</span></a>
+      </div>
+    </div>
+    <footer class="wrap" style="display: flex; justify-content: space-between; align-items: center; padding-top: 140px; padding-bottom: 40px; font-weight: 600; gap: 20px; flex-wrap: wrap">
+      <img src="/_blob/20ff09147df7daa0f710d7c99d5db756" alt="Stint" style="height: 26px; width: auto">
+      <nav class="nav" aria-label="Footer" style="font-weight: 600"><a href="StintSetup.dc.html">Setup</a><a href="StintPitStrategy.dc.html">Pit Strategy</a></nav>
+      <span>© 2026 Stint</span>
+    </footer>
+  </section>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"motion":{"editor":"boolean","default":true},"$preview":{"width":1440,"height":5860}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.start = Date.now();
+    this.state = { now: Date.now(), faq: 0, sent: false };
+  }
+  componentDidMount() {
+    this.mq = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
+    this.sync = () => {
+      clearInterval(this.iv);
+      if (this.mq && this.mq.matches) return;
+      this.iv = setInterval(() => this.setState({ now: Date.now() }), 100);
+    };
+    this.sync();
+    if (this.mq && this.mq.addEventListener) this.mq.addEventListener('change', this.sync);
+  }
+  componentWillUnmount() {
+    clearInterval(this.iv);
+    if (this.mq && this.mq.removeEventListener) this.mq.removeEventListener('change', this.sync);
+  }
+  renderVals() {
+    var el = this.state.now - this.start;
+    var pad = function (n) { return String(n).padStart(2, '0'); };
+    var lap = Math.floor(el / 9000) + 1;
+    var lt = Math.round(Math.max(98000, 103572 - (lap - 1) * 330) * (el % 9000) / 9000);
+    var clock = Math.floor(lt / 60000) + ':' + pad(Math.floor((lt % 60000) / 1000)) + '.' + String(lt % 1000).padStart(3, '0');
+
+    var dp = Math.min(1, Math.max(0, ((el % 8000) - 400) / 1800));
+    var delta = '0.' + String(Math.round(996 * (1 - Math.pow(1 - dp, 3)))).padStart(3, '0');
+
+    var pc = el % 20000;
+    var pb;
+    var pbSteps = ['Fuel', 'Tires', 'Driver · D2 → D3', 'Release'];
+    if (pc < 12000) {
+      var lt2 = 3 - Math.floor(pc / 4000);
+      pb = { label: 'NEXT STOP', big: String(lt2), bigCls: '', sub: lt2 === 1 ? 'lap until you box' : 'laps until you box', lap: 44 + Math.floor(pc / 4000), driver: 'D2', fuel: Math.round(30 - (pc / 12000) * 22), timer: '0:00', steps: pbSteps.map(function (l) { return { label: l, state: 'READY', cls: '' }; }) };
+      if (pc >= 8000) { pb.big = 'BOX'; pb.bigCls = 'box'; pb.label = 'THIS LAP'; pb.sub = 'Box, box. Fuel, tires and driver change.'; }
+    } else {
+      var bt = pc - 12000;
+      var stepAt = [1500, 3000, 4800, 6200];
+      var secs = Math.min(42, Math.floor(bt / 7000 * 42));
+      pb = { label: 'IN THE BOX', big: '0:' + pad(secs), bigCls: '', sub: bt > 6200 ? 'Out. D3 in the car on a full tank.' : 'Stop in progress', lap: 47, driver: bt > 4800 ? 'D3' : 'D2', fuel: bt > 1500 ? 100 : Math.round(8 + bt / 1500 * 92), timer: '0:' + pad(secs), steps: pbSteps.map(function (l, i) { var done = bt >= stepAt[i]; var now = !done && (i === 0 || bt >= stepAt[i - 1]); return { label: l, state: done ? 'DONE' : (now ? 'NOW' : 'NEXT'), cls: done ? 'done' : (now ? 'now' : '') }; }) };
+    }
+    var rp = pc < 12000 ? 44 + (pc / 12000) * 6 : 50 + ((pc - 12000) / 8000) * 0.6;
+    pb.ph = rp.toFixed(2);
+    var rmins = Math.round(rp / 100 * 360);
+    pb.raceClock = Math.floor(rmins / 60) + ':' + pad(rmins % 60) + ' IN';
+    pb.segs = [{ label: 'Stint 1 · D1', cls: 'done' }, { label: 'Stint 2 · D2', cls: pc >= 12000 ? 'done' : 'now' }, { label: 'Stint 3 · D3', cls: pc >= 12000 ? 'now' : '' }, { label: 'Stint 4 · D1', cls: '' }];
+
+    var p = (el % 16000) / 16000;
+    var bounds = [0.25, 0.5, 0.75, 1];
+    var cur = 0;
+    while (cur < 3 && p >= bounds[cur]) cur++;
+    var laps = Math.max(1, Math.ceil((bounds[cur] - p) * 200 / 4));
+    var mins = Math.floor(p * 360);
+    var raceClock = Math.floor(mins / 60) + ':' + pad(mins % 60) + ' IN';
+    var nextCall = cur === 3 ? 'Final stint · ' + laps + ' laps to go' : (laps <= 2 ? 'BOX THIS LAP' : 'Stop ' + (cur + 1) + ' in ' + laps + ' laps');
+    var names = ['D1', 'D2', 'D3', 'D1'];
+    var stints = names.map(function (n, i) { return { label: 'Stint ' + (i + 1) + ' · ' + n, w: 1, cls: i < cur ? 'done' : (i === cur ? 'now' : '') }; });
+
+    var HS = [
+      { t: 'Practice 1', m: 'CMP · FRI 10:20', p: [30.0, 30.0, 29.5, 29.5], cam: -2.6, rh: '3.10 / 3.30', wx: '72°F dry' },
+      { t: 'Practice 2', m: 'CMP · FRI 14:05', p: [30.5, 30.5, 29.5, 29.5], cam: -2.8, rh: '3.10 / 3.30', wx: '78°F dry' },
+      { t: 'Qualifying', m: 'CMP · SAT 09:40', p: [31.0, 31.0, 30.0, 30.0], cam: -2.8, rh: '3.20 / 3.30', wx: '70°F dry' },
+      { t: 'Race', m: 'CMP · SAT 15:00', p: [31.5, 31.5, 30.0, 30.0], cam: -3.1, rh: '3.20 / 3.40', wx: '84°F dry' },
+      { t: 'Test', m: 'ROAD ATLANTA · MAR 02', p: [29.0, 29.0, 28.5, 28.5], cam: -2.5, rh: '3.30 / 3.50', wx: '55°F damp' },
+      { t: 'Practice 1', m: 'ROAD ATLANTA · APR 12', p: [28.5, 28.5, 28.0, 28.0], cam: -2.6, rh: '3.30 / 3.50', wx: '58°F damp' },
+      { t: 'Qualifying', m: 'ROAD ATLANTA · APR 12', p: [31.0, 31.0, 30.0, 30.0], cam: -3.0, rh: '3.20 / 3.40', wx: '66°F dry' },
+      { t: 'Race', m: 'ROAD ATLANTA · APR 13', p: [27.0, 27.0, 26.5, 26.5], cam: -2.6, rh: '3.40 / 3.60', wx: '55°F wet' }
+    ];
+    var hk = (Math.floor(el / 2800) + 3) % HS.length;
+    var hcur = HS[hk], hprev = HS[(hk + HS.length - 1) % HS.length];
+    var hs = { title: hcur.t, meta: hcur.m, cam: (hcur.cam < 0 ? '−' : '+') + Math.abs(hcur.cam).toFixed(1) + '°', rh: hcur.rh, wx: hcur.wx, cCam: hcur.cam !== hprev.cam ? 'chg' : '', cRh: hcur.rh !== hprev.rh ? 'chg' : '' };
+    ['FL', 'FR', 'RL', 'RR'].forEach(function (c, i) { hs[c] = hcur.p[i].toFixed(1); hs['c' + c] = hcur.p[i] !== hprev.p[i] ? 'chg' : ''; });
+
+    return {
+      hs: hs, pb: pb,
+      lap: lap, clock: clock, delta: delta,
+      raceClock: raceClock, nextCall: nextCall, stints: stints, ph: (p * 100).toFixed(2),
+      faqs: [
+        ['Do I need both apps?', 'No. Each app works on its own. Use Setup, Pit Strategy, or both.'],
+        ['What kinds of racing are they for?', 'Setup covers road racing, circle track, karting, autocross, drag, drift, rally and sim. Pit Strategy is built for endurance racing: anywhere you run pit stops and driver changes.'],
+        ['When do they launch?', 'We’re finishing both apps now. Sign up on either app’s page and we’ll email you the day it launches.'],
+        ['Can I sign up for both?', 'Yes. Tick the box on either app’s sign-up form and we’ll tell you about both.']
+      ].map((x, i) => ({ q: x[0], a: x[1], open: this.state.faq === i, sign: this.state.faq === i ? '−' : '+', toggle: () => this.setState({ faq: this.state.faq === i ? -1 : i }) })),
+      sent: this.state.sent, notSent: !this.state.sent,
+      submit: (e) => { e.preventDefault(); this.setState({ sent: true }); },
+      rootClass: (this.props.motion ?? true) ? '' : 'still',
+      onMove: (e) => {
+        var root = e.currentTarget;
+        var blob = root.querySelector('.blob');
+        if (!blob) return;
+        var r = root.getBoundingClientRect();
+        blob.style.transform = 'translate(' + (e.clientX - r.left) + 'px,' + (e.clientY - r.top) + 'px)';
+      }
+    };
+  }
+}
+</script>
+</body>
+</html>
