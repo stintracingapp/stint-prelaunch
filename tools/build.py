@@ -15,7 +15,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 SRC = ROOT / "src"
-SITE = "https://stintracing.app"
+SITE = "https://www.stintracing.app"
 
 PAGES = [
     {
