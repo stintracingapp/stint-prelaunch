@@ -29,8 +29,8 @@ Forms post to `/api/notify`, which creates or updates the Klaviyo profile
 | Setup | Setup Launch | `THfLkA` |
 | Pit Strategy | Pit Strategy Launch | `TCCvZc` |
 
-Both lists use **double opt-in**: Klaviyo emails a confirmation link, and people
-join the list only after they click it.
+Both lists use **single opt-in**: people join the list as soon as they submit the
+form (no confirmation email).
 
 ### Environment variables (Vercel → Project → Settings → Environment Variables)
 

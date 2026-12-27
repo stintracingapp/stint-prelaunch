@@ -69,7 +69,7 @@ module.exports = async function handler(req, res) {
     });
     if (!profile.ok) throw new Error('profile-import ' + profile.status + ' ' + (await profile.text()).slice(0, 300));
 
-    // 2. Subscribe to each chosen launch list (the lists use double opt-in).
+    // 2. Subscribe to each chosen launch list.
     for (const app of apps) {
       const sub = await klaviyo('/profile-subscription-bulk-create-jobs', {
         data: {
